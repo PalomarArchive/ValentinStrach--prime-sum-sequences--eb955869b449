@@ -1,0 +1,31 @@
+{
+  "title": "Greedy prime-sum sequences: A055265 is a permutation, and the deviation from the index is unbounded",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-23",
+  "language": "eng",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Strach, Valentin",
+      "affiliation": "Progresser en maths"
+    }
+  ],
+  "description": "<p>OEIS A128280 starts at 0 and takes at each step the least unused nonnegative integer whose sum with the previous term is prime; A055265 is the same rule started at 1. Using the Lean proof, accepted on Left to Solve, that A128280 is a permutation (Takagi-Keen, with Codex; not peer reviewed), we show that a(n) = f(b(n)) for n &ge; 1, where f swaps 2k&minus;1 and 2k, so that A055265 is a permutation of the positive integers. We prove that in every sequence of distinct integers whose consecutive sums are prime the deviation |u(n) &minus; n| is unbounded, that the indices with deviation at most B have density zero even when B = o(log N), and that those with deviation above any fixed bound have lower density at least 1/2. These results are formalised in Lean 4 with Mathlib, using only the standard axioms. Computations up to 10^8 are included. Whether the deviation is o(N), or O((log N)^2), is open, to our knowledge.</p><p>Contributions: Valentin Strach chose the problems, directed the work and decided what to verify and publish. The argument of the deviation results is due to Codex (OpenAI); the Lean formalisation, the computations and the text are by Claude Opus 5.5 (Anthropic). Not peer reviewed.</p>",
+  "keywords": [
+    "prime sums",
+    "permutations",
+    "OEIS A128280",
+    "OEIS A055265",
+    "Lean 4",
+    "computer-assisted proof"
+  ],
+  "related_identifiers": [
+    {"identifier": "https://oeis.org/A128280", "relation": "references", "scheme": "url"},
+    {"identifier": "https://oeis.org/A055265", "relation": "references", "scheme": "url"},
+    {"identifier": "https://oeis.org/A282695", "relation": "references", "scheme": "url"},
+    {"identifier": "https://github.com/lefttosolve2/open-math-agents", "relation": "references", "scheme": "url"},
+    {"identifier": "https://progresser-en-maths.com/suite-sommes-premieres/", "relation": "isSupplementedBy", "scheme": "url"}
+  ]
+}

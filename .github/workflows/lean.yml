@@ -1,0 +1,27 @@
+name: Lean build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-github-cache: false
+      - name: Axioms
+        run: lake env lean PrimeSums/Applications.lean
+      - name: Programs (cross-check up to 10^5)
+        working-directory: code
+        run: |
+          pip install numpy
+          gcc -O2 -o a128 a128.c
+          gcc -O2 -o b055 b055.c
+          ./a128 100000 > /dev/null
+          ./b055 100000 > /dev/null
+          python3 check_hasler.py | tee /dev/stderr | grep -q ": True"

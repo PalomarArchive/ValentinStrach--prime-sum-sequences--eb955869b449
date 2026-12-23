@@ -1,0 +1,16 @@
+warning: upstream/OMAStatements/S_oeis_a128280.lean:35:8: declaration uses `sorry`
+warning: upstream/Proof.lean:5352:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: upstream/Proof.lean:7560:31: this tactic is never executed
+warning: upstream/Proof.lean:7560:31: Unused tactic linter: `omega` does nothing
+warning: upstream/Proof.lean:7805:46: Variable name `hE` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+PrimeSums/A055265.lean:178:0: 'PrimeSums.A055265.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSums/Applications.lean:88:0: 'PrimeSums.Deviation.deviation_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSums/Applications.lean:89:0: 'PrimeSums.Deviation.factorial_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSums/Applications.lean:90:0: 'PrimeSums.Deviation.close_pairs_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSums/Applications.lean:91:0: 'PrimeSums.Deviation.A128280_deviation_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSums/Applications.lean:92:0: 'PrimeSums.Deviation.A055265_deviation_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSums/Applications.lean:93:0: 'PrimeSums.Deviation.A128280_far_lower_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSums/Applications.lean:94:0: 'PrimeSums.Deviation.A055265_far_lower_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSums/Applications.lean:95:0: 'PrimeSums.Deviation.A128280_close_pairs_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env leanchecker PrimeSums.Applications (23/12/2026): exit code 0, no error (checks PrimeSums and its imports, upstream proof included).

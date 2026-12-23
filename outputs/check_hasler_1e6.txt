@@ -1,0 +1,1 @@
+N = 1000000: a(n) = f(b(n)) for all 1 <= n <= N: True

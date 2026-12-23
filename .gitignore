@@ -1,0 +1,8 @@
+.lake/
+__pycache__/
+*.aux
+*.log
+*.out
+*.bin
+code/a128
+code/b055

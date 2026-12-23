@@ -1,0 +1,21 @@
+name = "prime_sum_sequences"
+defaultTargets = ["PrimeSums"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+# Upstream files from lefttosolve2/open-math-agents (Apache-2.0), commit 2012f4c, unmodified.
+[[lean_lib]]
+name = "OMAStatements"
+srcDir = "upstream"
+globs = ["OMAStatements.+"]
+
+[[lean_lib]]
+name = "Proof"
+srcDir = "upstream"
+
+[[lean_lib]]
+name = "PrimeSums"
+globs = ["PrimeSums.+"]
