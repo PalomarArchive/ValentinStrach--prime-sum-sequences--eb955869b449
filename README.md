@@ -20,7 +20,7 @@ This repository is about the deviation |u(n) − n|:
 | **Proposition 4.** max_{n ≤ N} \|a(n) − n\| ≫ log N · log log N · log log log log N / log log log N | proof on paper from the large prime gaps of Ford, Green, Konyagin, Maynard and Tao; the gap-to-deviation step is the Lean lemma `gap_lemma`, the prime-gap theorem is not formalised |
 | Up to N = 10^8: max \|a(n) − n\| = 291, about 0.8 (log N)²; \|a(n) − n\| = 1 for 7.0 % of the indices; 24 153 complete prefixes | computation (`code/`, outputs in `outputs/`); two separately written programs agree on the first 10^6 terms through Theorem 1 (`outputs/check_hasler_1e6.txt`) |
 
-**Open:** the growth of D(N) = max_{n ≤ N} \|a(n) − n\|. Is it O((log N)²), as the data and a Cramér-type heuristic suggest? To our knowledge no upper bound is proved, not even a(n) ~ n. Is {n : \|a(n) − n\| ≤ B} of density zero for each fixed B? Are there infinitely many n with \|a(n) − n\| = 1, or infinitely many complete prefixes?
+**Open:** the growth of D(N) = max_{n ≤ N} \|a(n) − n\|. Is it O((log N)²), as the data and a Cramér-type heuristic suggest? The only upper bound we know is D(N) = O(N log N), from Lemma 1 of Koch's preprint; to our knowledge not even a(n) ~ n is proved. Is {n : \|a(n) − n\| ≤ B} of density zero for each fixed B? Are there infinitely many n with \|a(n) − n\| = 1, or infinitely many complete prefixes?
 
 To our knowledge Theorems 2 and 3 and Proposition 4 had not been written down for these sequences; see [PRIOR_WORK.md](PRIOR_WORK.md). They are elementary. Koch's prefix bound (the first T terms of A055265 contain every integer up to cT/(log T · log log log T)) gives no bound of the form |b(n) − n| = o(n). **This work has not been peer reviewed, and no mathematician has reviewed it yet.**
 
