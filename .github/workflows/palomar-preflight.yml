@@ -1,7 +1,9 @@
-# Palomar's own mechanical checks, run by hand before a submission.
+# Palomar's own mechanical checks, run on this branch before a submission.
+# Triggered by a push, since workflow_dispatch needs the file on the default branch.
 name: Palomar preflight
 on:
-  workflow_dispatch:
+  push:
+    branches: [palomar]
 permissions:
   contents: read
 jobs:
