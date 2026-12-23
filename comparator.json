@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PrimeSumDeviation.a_succ",
+    "PrimeSumDeviation.b_succ",
+    "PrimeSumDeviation.deviation_unbounded",
+    "PrimeSumDeviation.factorial_witness",
+    "PrimeSumDeviation.close_pairs_density_zero",
+    "PrimeSumDeviation.far_lower_density",
+    "PrimeSumDeviation.A128280_deviation_unbounded",
+    "PrimeSumDeviation.A055265_deviation_unbounded",
+    "PrimeSumDeviation.A128280_far_lower_density",
+    "PrimeSumDeviation.A055265_far_lower_density"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

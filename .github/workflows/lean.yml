@@ -14,8 +14,6 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           use-github-cache: false
-      - name: Axioms
-        run: lake env lean PrimeSums/Applications.lean
       - name: Programs (cross-check up to 10^5)
         working-directory: code
         run: |

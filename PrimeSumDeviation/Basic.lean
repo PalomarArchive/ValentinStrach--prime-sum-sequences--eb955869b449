@@ -1,24 +1,20 @@
-import Mathlib
-import PrimeSums.A055265
+/-
+Copyright (c) 2026 Valentin Strach. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import PrimeSumDeviation.Defs
 
 /-!
-# Deviation from the index in a sequence with prime consecutive sums
-
-For every sequence `u : ℕ → ℕ` such that `u n + u (n+1)` is prime for every `n`,
-the deviation `|u n - n|` is unbounded, and for every bound `B` the indices where it
-exceeds `B` have lower density at least `1/2` (see `DeviationDensity`).
-Applications to A128280 and A055265 are in `Applications`.
+# The deviation from the index is unbounded, and close pairs are rare
 -/
+
+@[expose] public section
 
 open Finset Filter Topology
 
-namespace PrimeSums.Deviation
-
-/-- `u n` is at distance at most `B` from its index `n`. -/
-def Close (u : ℕ → ℕ) (B n : ℕ) : Prop := u n ≤ n + B ∧ n ≤ u n + B
-
-instance (u : ℕ → ℕ) (B n : ℕ) : Decidable (Close u B n) := by
-  unfold Close; infer_instance
+namespace PrimeSumDeviation
 
 lemma close_iff_natAbs (u : ℕ → ℕ) (B n : ℕ) :
     Close u B n ↔ Int.natAbs ((u n : ℤ) - n) ≤ B := by
@@ -144,4 +140,4 @@ theorem card_far_ge (B N : ℕ) :
     · intro k _ m _ h; simp only at h; omega
   omega
 
-end PrimeSums.Deviation
+end PrimeSumDeviation

@@ -1,17 +1,20 @@
-import Mathlib
-import PrimeSums.Deviation
+/-
+Copyright (c) 2026 Valentin Strach. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import PrimeSumDeviation.Basic
 
 /-!
-# Density of far indices
-
-Explicit bound on the number of pairs of close indices from Chebyshev's bound
-`Chebyshev.pi_le_log4_mul_div`, then density zero of these pairs (for fixed `B`, and
-for `B = B(N) = o(log N)`) and lower density at least `1/2` of far indices.
+# Density of close pairs and of far indices, from Chebyshev's bound
 -/
+
+@[expose] public section
 
 open Finset Filter Topology Real
 
-namespace PrimeSums.Deviation
+namespace PrimeSumDeviation
 
 /-- Chebyshev for an integer: `π(x) ≤ 2 log 4 · x / log x + √x`. -/
 lemma pi_nat_le {x : ℕ} (hx : 2 ≤ x) :
@@ -118,7 +121,7 @@ theorem close_pairs_density_zero (hu : ∀ n, (u n + u (n + 1)).Prime) (B : ℕ 
   field_simp
 
 /-- **Far indices have lower density at least `1/2`**, for every fixed `B`. -/
-theorem far_lower_density (hu : ∀ n, (u n + u (n + 1)).Prime) (B : ℕ) {ε : ℝ} (hε : 0 < ε) :
+theorem far_lower_density_close (hu : ∀ n, (u n + u (n + 1)).Prime) (B : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ N : ℕ in atTop, (1 / 2 - ε) * N ≤ (#{n ∈ range N | ¬ Close u B n} : ℝ) := by
   have hd := close_pairs_density_zero hu (fun _ => B) (by
     have := (tendsto_const_nhds (x := (B : ℝ))).mul tendsto_inv_log
@@ -147,4 +150,14 @@ theorem far_lower_density (hu : ∀ n, (u n + u (n + 1)).Prime) (B : ℕ) {ε : 
     rw [div_le_iff₀ hε] at hNe; linarith
   nlinarith
 
-end PrimeSums.Deviation
+/-- **Far indices have lower density at least `1/2`**, for every fixed `B`. -/
+theorem far_lower_density (hu : ∀ n, (u n + u (n + 1)).Prime) (B : ℕ) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ N : ℕ in atTop,
+      (1 / 2 - ε) * N ≤ (#{n ∈ range N | B < Int.natAbs ((u n : ℤ) - n)} : ℝ) := by
+  filter_upwards [far_lower_density_close hu B hε] with N h
+  refine h.trans (le_of_eq ?_)
+  congr 2
+  ext n
+  simp only [mem_filter, close_iff_natAbs, not_le]
+
+end PrimeSumDeviation

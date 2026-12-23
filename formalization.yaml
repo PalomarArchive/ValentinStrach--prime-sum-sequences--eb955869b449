@@ -1,0 +1,151 @@
+version: "v0.4"
+project:
+  name: "Sequences with prime neighbouring sums: the deviation from the index is unbounded"
+  description: >-
+    Let u be any sequence of nonnegative integers in which the sum of two consecutive terms is always
+    prime. We prove that |u(n) - n| is unbounded, with explicit indices near M!/2 where a given bound is
+    exceeded; that for every fixed B the indices with |u(n) - n| > B have lower density at least 1/2;
+    and that the indices n for which n and n + 1 are both within B(N) of their terms have density zero
+    when B(N) = o(log N). The unboundedness and the lower density are stated for the greedy sequences
+    OEIS A128280 and A055265.
+  authors: ["Valentin Strach"]
+  responsible_maintainers: ["Valentin Strach"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B83", "11N05"]
+
+sources:
+  - title: "Greedy prime-sum sequences: the deviation from the index is unbounded"
+    id: "https://doi.org/10.5281/zenodo.25569242"
+    type: original-proof
+    relationship: other
+    location: "paper/prime-sum-sequences.pdf in this repository"
+    note: >-
+      Theorems 2 and 3 of the note are formalised here, with their applications to A128280 and A055265.
+      Theorem 1 (the correspondence between the two sequences, a known result) and Proposition 4 (a
+      growth rate deduced from large prime gaps) are not part of this project. To our knowledge
+      Theorems 2 and 3 had not been written down for these sequences; they are elementary.
+      PRIOR_WORK.md states what was searched; priority is not claimed.
+  - title: "Watts's greedy prime-sum sequence is a permutation"
+    id: "https://doi.org/10.5281/zenodo.25009749"
+    authors: ["B. L. Koch"]
+    type: other
+    relationship: background
+    note: >-
+      Earlier work on the same sequences: A055265 is a permutation of the positive integers, and A128280
+      of the nonnegative integers, with a Lean supplement. We found nothing there on the
+      unboundedness of the deviation. Not used in our proofs.
+    author_endorsement: not-contacted
+  - title: "OEIS A282695"
+    id: "https://oeis.org/A282695"
+    authors: ["N. J. A. Sloane"]
+    type: web discussion
+    relationship: background
+    note: "The deviation A055265(n) - n, described there as remarkably small. Records are in A282696 and A282697."
+    author_endorsement: not-contacted
+  - title: "OEIS A128280"
+    id: "https://oeis.org/A128280"
+    authors: ["Zak Seidov"]
+    contributors:
+      - name: "M. F. Hasler"
+        role: "Comments and formula relating the sequence to A055265"
+    type: web discussion
+    relationship: background
+    note: "Definition of the greedy sequence started at 0."
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://lefttosolve.com/p/oeis-a128280"
+    relationship: independent
+    note: >-
+      Takagi-Keen, with Codex: Lean proof that A128280 is a permutation. The main branch of this repository
+      builds on it for Theorem 1. The present project does not use it and shares no source with it.
+
+status:
+  scope: >-
+    Theorems 2 and 3 of the note, for every sequence with prime neighbouring sums, and their applications
+    to A128280 and A055265. Not formalised here: the bijectivity of these two sequences, the formula
+    relating them, the growth rate of Proposition 4, and the computations up to 10^8. No upper bound for
+    the deviation is proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 checked the argument, wrote the Lean proofs, the programs and the note. Claude Opus
+        5.6 ported the Lean code to the module system, removed the dependency on the upstream proof, and
+        wrote Challenge.lean and this file.
+      prompting_notes: >-
+        The maintainer chose the problems, directed the work and decided what to verify and publish.
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "Codex"
+      tool_setup: "Found the informal argument of Theorems 2 and 3 and of Proposition 4."
+  notes: >-
+    The proofs use Chebyshev's bound on the prime counting function from Mathlib. No result of the
+    computations is used in the proofs.
+
+fidelity:
+  divergences: >-
+    A055265 is indexed from 1 in the OEIS: here b n stands for A055265(n + 1), and its deviation is taken
+    from n + 1. Lower density at least 1/2 is stated as: for every eps > 0, the count up to N is at least
+    (1/2 - eps) N for all large N. The density-zero statement is about pairs of consecutive close
+    indices; it does not say that close indices have density zero.
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: >-
+    No human review, and no review of the formal statements by a separate AI system. The informal proofs of
+    the note were reread by another session of Claude Opus 5.5.
+
+alignment:
+  namespace: PrimeSumDeviation
+  statements:
+    - source: "Definition of A128280"
+      lean: PrimeSumDeviation.a_succ
+      module: Solution
+      status: proved
+    - source: "Definition of A055265"
+      lean: PrimeSumDeviation.b_succ
+      module: Solution
+      status: proved
+    - source: "Note, Theorem 2, unboundedness"
+      lean: PrimeSumDeviation.deviation_unbounded
+      module: Solution
+      status: proved
+    - source: "Note, Theorem 2, explicit witnesses"
+      lean: PrimeSumDeviation.factorial_witness
+      module: Solution
+      status: proved
+    - source: "Note, Theorem 3, close pairs"
+      lean: PrimeSumDeviation.close_pairs_density_zero
+      module: Solution
+      status: proved
+    - source: "Note, Theorem 3, far indices"
+      lean: PrimeSumDeviation.far_lower_density
+      module: Solution
+      status: proved
+    - source: "Note, Theorem 2 for A128280"
+      lean: PrimeSumDeviation.A128280_deviation_unbounded
+      module: Solution
+      status: proved
+    - source: "Note, Theorem 2 for A055265"
+      lean: PrimeSumDeviation.A055265_deviation_unbounded
+      module: Solution
+      status: proved
+    - source: "Note, Theorem 3 for A128280"
+      lean: PrimeSumDeviation.A128280_far_lower_density
+      module: Solution
+      status: proved
+    - source: "Note, Theorem 3 for A055265"
+      lean: PrimeSumDeviation.A055265_far_lower_density
+      module: Solution
+      status: proved

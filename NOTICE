@@ -1,12 +1,4 @@
-This repository contains, in upstream/, two files copied without modification from
-https://github.com/lefttosolve2/open-math-agents (Apache License 2.0), commit
-2012f4ce5cb9bd7a79fcd922700220e07f7ee5b5:
+Copyright 2026 Valentin Strach, Apache License 2.0.
 
-  statements/oeis-a128280.lean -> upstream/OMAStatements/S_oeis_a128280.lean
-    SHA-256 229a65a7d2cdeccf3c9e0617bd69442fddd34652d26c8c62dd1f97bc63afadd7
-  proofs/oeis-a128280.lean     -> upstream/Proof.lean
-    SHA-256 47c3a2ee7923352b0a5ddc83519665335484c4258dffe0d76fb7481af38304ee
-
-The proof is by Takagi-Keen with Codex (Left to Solve, pull request 278228); its own
-header credits the earlier work it builds on. All other files: Copyright 2026 Valentin Strach,
-Apache License 2.0.
+The main branch also contains files from lefttosolve2/open-math-agents (Apache License 2.0).
+This branch contains none of them.
