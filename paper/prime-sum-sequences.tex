@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype,geometry,booktabs,array}
 \geometry{margin=2.6cm}
-\usepackage[hidelinks,pdftitle={Greedy prime-sum sequences: A055265 is a permutation, and the deviation from the index is unbounded},pdfauthor={Valentin Strach}]{hyperref}
+\usepackage[hidelinks,pdftitle={Greedy prime-sum sequences: the deviation from the index is unbounded},pdfauthor={Valentin Strach}]{hyperref}
 \usepackage{url}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -12,13 +12,13 @@
 \newcommand{\N}{\mathbb N}
 \newcommand{\lean}[1]{{\renewcommand{\_}{\textunderscore\allowbreak}\texttt{#1}}}
 \setlength{\emergencystretch}{3em}
-\title{Greedy prime-sum sequences:\\ A055265 is a permutation, and the deviation from the index is unbounded}
+\title{Greedy prime-sum sequences:\\ the deviation from the index is unbounded}
 \author{Valentin Strach\\ \small Progresser en maths, \url{https://progresser-en-maths.com}}
 \date{23 December 2026\\[2pt] \small Preprint, not peer reviewed. Proofs, code and text written mostly by AI systems;\\ see ``Contributions and use of AI''.}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $a=$ A128280 be the sequence with $a(0)=0$ in which $a(n)$ is the least nonnegative integer not used so far such that $a(n-1)+a(n)$ is prime, and let $b=$ A055265 follow the same rule on the positive integers from $b(1)=1$. A Lean proof that $a$ is a permutation of $\N$, due to Takagi-Keen with the Codex agent, was accepted on Left to Solve in December 2026; it has not been refereed, and our first result depends on it. We prove that $a(n)=f(b(n))$ for $n\ge1$, where $f$ swaps $2k-1$ and $2k$, so that $b$ is a permutation of the positive integers; this answers a question asked by D.~Kamenetsky in 2009. The other results are elementary and do not use the greedy rule. For every sequence $u$ of nonnegative integers whose consecutive sums are all prime, $|u(n)-n|$ is unbounded; for each fixed $B$ the indices with $|u(n)-n|>B$ have lower density at least $1/2$; and the indices $n$ with $|u(n)-n|\le B$ and $|u(n+1)-n-1|\le B$ have density zero, even when $B=o(\log N)$. With the theorem of Ford, Green, Konyagin, Maynard and Tao on long prime gaps, $\max_{n\le N}|a(n)-n|\gg \log N\,\log\log N\,\log\log\log\log N/\log\log\log N$. All theorems except this last bound are formalised in Lean~4 with Mathlib. Computations up to $10^8$ suggest that this maximum is of order $(\log N)^2$; no upper bound is known to us.
+Let $a=$ A128280 be the sequence with $a(0)=0$ in which $a(n)$ is the least nonnegative integer not used so far such that $a(n-1)+a(n)$ is prime, and let $b=$ A055265 follow the same rule on the positive integers from $b(1)=1$. That $b$ is a permutation of the positive integers, a question of C.~Watts recorded by Erd\H{o}s and Graham (Erd\H{o}s Problem 473), was proved by B.~L.~Koch in December 2026, who also deduces that $a$ is a permutation of $\N$; a separate Lean proof for $a$, by Takagi-Keen with the Codex agent, was accepted on Left to Solve. None of these proofs has been refereed. We study the deviation from the index, using only that consecutive sums are prime. For every sequence $u$ of nonnegative integers whose consecutive sums are all prime, $|u(n)-n|$ is unbounded; for each fixed $B$ the indices with $|u(n)-n|>B$ have lower density at least $1/2$; and the indices $n$ with $|u(n)-n|\le B$ and $|u(n+1)-n-1|\le B$ have density zero, even when $B=o(\log N)$. With the theorem of Ford, Green, Konyagin, Maynard and Tao on long prime gaps, $\max_{n\le N}|a(n)-n|\gg \log N\,\log\log N\,\log\log\log\log N/\log\log\log N$. These results are elementary; all except the last bound are formalised in Lean~4 with Mathlib, together with the known correspondence $a(n)=f(b(n))$, where $f$ swaps $2k-1$ and $2k$. Computations up to $10^8$ suggest that the maximal deviation is of order $(\log N)^2$; no upper bound is known to us.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 11B83 (primary); 11N05, 05A05, 68V20.\\
@@ -30,18 +30,18 @@ Let $a=$ A128280 be the sequence with $a(0)=0$ in which $a(n)$ is the least nonn
 a&=0, 2, 1, 4, 3, 8, 5, 6, 7, 10, 9, 14, 15, 16, 13, 18, 11, 12, 17, 20,\dots &&\text{(A128280, from $a(0)=0$)},\\
 b&=1, 2, 3, 4, 7, 6, 5, 8, 9, 10, 13, 16, 15, 14, 17, 12, 11, 18, 19, 22,\dots &&\text{(A055265, from $b(1)=1$)}
 \end{align*}
-in the On-Line Encyclopedia of Integer Sequences \cite{oeis}. In A055265, D.~Kamenetsky asked in 2009 whether every positive integer appears. In A282695, which lists $b(n)-n$, N.~J.~A.~Sloane wrote in 2017 that ``there is no proof at present for the conjecture that A055265 is a permutation'' and that the deviations are ``remarkably small''; A282696 and A282697 list their records. In A128280, M.~F.~Hasler stated the formula $a(n)=f(b(n))$ below, as an observation.
+in the On-Line Encyclopedia of Integer Sequences \cite{oeis}. Whether $b$ is a permutation was asked by C.~Watts, as recorded by Erd\H{o}s and Graham \cite{erdosgraham} (Erd\H{o}s Problem 473 \cite{bloom}), and again by D.~Kamenetsky in A055265 in 2009. In A282695, which lists $b(n)-n$, N.~J.~A.~Sloane wrote in 2017 that ``there is no proof at present for the conjecture that A055265 is a permutation'' and that the deviations are ``remarkably small''; A282696 and A282697 list their records. In A128280, M.~F.~Hasler stated the formula $a(n)=f(b(n))$ below, as an observation.
 
-In December 2026 a Lean proof that $a$ is a permutation of $\N$ was accepted on Left to Solve \cite{lts}. It is due to the user Takagi-Keen with the Codex agent of OpenAI, and builds on earlier contributions credited in the file itself. It is about 8\,900 lines long, uses a quantitative form of Bertrand's postulate and an exceptional-set bound for prime differences, and has not been refereed. We recompiled it (Lean~4 \cite{lean4}, version 4.33.1, and Mathlib \cite{mathlib}, commit \texttt{0df444a}); the kernel accepts it with the three standard axioms.
+B.~L.~Koch \cite{koch} proved in a preprint (version~1.0 of 8 December 2026) that $b$ is a permutation of the positive integers, with a quantitative bound: the first $T$ terms contain every positive integer up to $cT/(\log T\,\log\log\log T)$; he deduces that $a$ is a permutation of $\N$, cites another proof by W.~van Doorn \cite{vandoorn}, and provides a Lean supplement for both sequences. Later in December 2026 a separate Lean proof that $a$ is a permutation of $\N$ was accepted on Left to Solve \cite{lts}. It is due to the user Takagi-Keen with the Codex agent of OpenAI, and builds on earlier contributions credited in the file itself. It is about 8\,900 lines long, uses a quantitative form of Bertrand's postulate and an exceptional-set bound for prime differences, and has not been refereed. We recompiled it (Lean~4 \cite{lean4}, version 4.33.1, and Mathlib \cite{mathlib}, commit \texttt{0df444a}); the kernel accepts it with the three standard axioms.
 
-\paragraph{Results.} Theorem~\ref{perm} transfers that proof to $b$. Theorems~\ref{unb} and~\ref{dens} concern any sequence with prime consecutive sums and show that, although the deviation $a(n)-n$ is small in practice, it is not bounded, and it is not small for most indices. Proposition~\ref{gaps} gives a growing lower bound for the maximal deviation.
+\paragraph{Results.} Theorem~\ref{perm} recalls the correspondence between $a$ and $b$, which is known \cite{koch}; we formalised it on top of the Left to Solve proof. Theorems~\ref{unb} and~\ref{dens} concern any sequence with prime consecutive sums and show that, although the deviation $a(n)-n$ is small in practice, it is not bounded, and it is not small for most indices. Proposition~\ref{gaps} gives a growing lower bound for the maximal deviation.
 
 \paragraph{What is established, and how.}
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.56\textwidth}cc@{}}
 \toprule
 Statement & Proof on paper & Lean 4\\ \midrule
-Theorem \ref{perm}: $a(n)=f(b(n))$; $b$ is a permutation of $\{1,2,\dots\}$ & yes & yes$^{*}$\\
+Theorem \ref{perm} (known \cite{koch}): $a(n)=f(b(n))$ & yes & yes$^{*}$\\
 Theorem \ref{unb}: $|u(n)-n|$ unbounded, explicit witnesses & yes & yes\\
 Theorem \ref{dens}: counting bound, densities, $B=o(\log N)$ & yes & yes\\
 Proposition \ref{gaps}: lower bound from long prime gaps & yes & partly$^{\dagger}$\\
@@ -51,12 +51,13 @@ Growth of $\max_{n\le N}|a(n)-n|$ & \multicolumn{2}{c}{open}\\
 \end{tabular}\\[2pt]
 \footnotesize $^{*}$ relies on the Lean proof for A128280 \cite{lts}. $^{\dagger}$ the step from a prime gap to a deviation is formalised (Lemma~\ref{gap}); the prime-gap theorem \cite{fgkmt} is not.
 \end{center}
-The formal proofs were checked by the Lean kernel; the paper proofs were written and checked by AI systems (see the last section). No mathematician has reviewed this work yet, and it has not been peer reviewed. Theorems~\ref{unb} and~\ref{dens} are elementary. To our knowledge none of these statements had been written down for these sequences (Section~\ref{sec:prior}); we do not claim priority.
+The formal proofs were checked by the Lean kernel; the paper proofs were written and checked by AI systems (see the last section). No mathematician has reviewed this work yet, and it has not been peer reviewed. Theorem~\ref{perm} and the bijectivity of $a$ and $b$ are due to others \cite{koch,vandoorn,lts}. Theorems~\ref{unb} and~\ref{dens} are elementary. To our knowledge they and Proposition~\ref{gaps} had not been written down for these sequences (Section~\ref{sec:prior}); we do not claim priority.
 
-\section{A055265 is a permutation}
+\section{The correspondence between A128280 and A055265 (known)}
 Let $f:\{1,2,\dots\}\to\{1,2,\dots\}$ swap $2k-1$ and $2k$ for every $k\ge1$; it is an involution, and $f(x)=x+1$ if $x$ is odd, $x-1$ if $x$ is even.
 
-\begin{theorem}\label{perm} For every $n\ge1$, $a(n)=f(b(n))$. Consequently $b$ is a bijection from $\{1,2,\dots\}$ onto itself.\end{theorem}
+The following is Corollary~1 of Koch \cite{koch}, stated there from $b$ to $a$; the formula was observed by Hasler in A128280. We give the proof because our Lean file formalises it.
+\begin{theorem}[Koch]\label{perm} For every $n\ge1$, $a(n)=f(b(n))$. Consequently $b$ is a bijection from $\{1,2,\dots\}$ onto itself.\end{theorem}
 \begin{proof}
 We show by induction on $n\ge1$ that $(a(0),a(1),\dots,a(n))=(0,f(b(1)),\dots,f(b(n)))$. For $n=1$, $a(1)=2=f(1)$ since $0+0$ is not allowed and $0+2$ is the least prime sum.
 
@@ -66,7 +67,7 @@ Suppose the claim holds up to $n$. Candidates for $b(n+1)$ are the unused positi
 
 Since $a$ is a bijection of $\N$ with $a(0)=0$, $n\mapsto a(n)$ is a bijection from $\{1,2,\dots\}$ onto itself, and so is $b=f\circ a$.
 \end{proof}
-In Lean the sequence $b$ is defined exactly as $a$ is defined in the Left to Solve statement (a list of terms extended by an infimum), and the result is \lean{PrimeSums.A055265.main}.
+In Lean the sequence $b$ is defined exactly as $a$ is defined in the Left to Solve statement (a list of terms extended by an infimum), and the result is \lean{PrimeSums.A055265.main}. Koch's own Lean supplement proves the bijectivity of both sequences directly.
 
 \section{The deviation is unbounded}
 In this section and the next, $u:\N\to\N$ is any sequence such that $u(n)+u(n+1)$ is prime for every $n$; set $e(n)=u(n)-n$ and say that $n$ is \emph{$B$-close} if $|e(n)|\le B$. The key identity is
@@ -94,6 +95,8 @@ Lean: \lean{card\_close\_pairs}, \lean{card\_close\_pairs\_le}, \lean{close\_pai
 \[D(N)\gg\frac{\log N\,\log\log N\,\log\log\log\log N}{\log\log\log N}.\]
 \end{proposition}
 \begin{proof} Let $B=\lfloor (q-p-4)/4\rfloor$ (if $q-p<4$ there is nothing to prove). The interval $[p+2,p+2+4B]$ lies in $[p+2,q-2]$ and contains no prime; Lemma~\ref{gap} with $a=p+2$ gives an index $n$ with $2n+1=p+2+2B$ such that $n$ or $n+1$ has $|e|>B$, that is $|e|\ge\lfloor (q-p)/4\rfloor$. Since $n+1=(p+3+2B)/2\le(p+q+2)/4\le N+1$, this index is at most $N+1$. By Ford, Green, Konyagin, Maynard and Tao \cite{fgkmt}, there are consecutive primes $p<q$ with $p\le X$ and $q-p\gg\log X\log\log X\log\log\log\log X/\log\log\log X$; with $X=N$ and Bertrand's postulate ($q\le 2p$), $(p+q)/2\le 3N/2$.\end{proof}
+Koch's prefix bound \cite{koch} controls how late a value can appear in $b$; it gives no bound of the form $|b(n)-n|=o(n)$.
+
 If the largest gap between primes below $x$ is asymptotic to $(\log x)^2$, as Cram\'er's model suggests \cite{cramer}, Proposition~\ref{gaps} gives $D(N)\ge(1/4-o(1))(\log N)^2$ (a bound $O((\log x)^2)$ on prime gaps alone would give nothing here). Up to $10^8$ the bound it gives from the actual prime gaps is $62$, against $D(10^8)=291$.
 
 \section{Computations}
@@ -118,23 +121,27 @@ For $n\ge1$, $a(n)$ and $n$ have opposite parities, so $a(n)-n$ is odd and $a$ h
 The same questions arise for A055265, whose deviation from the identity differs from that of $a$ by at most $1$, and for the variants listed by Hasler \cite{hasler}.
 
 \section{Earlier work and the limits of our search}\label{sec:prior}
-We read the OEIS entries A128280, A055265, A282695, A282696, A282697, A282700 and A117922, Hasler's OEIS wiki page \cite{hasler}, and the Left to Solve page of A128280 \cite{lts}, and searched the web in English and French. The statement in A055265 that ``no proof is known for either conjecture'' concerns two conjectures about A051237, not A055265. The complete prefixes appear only in a comment of A128280. We found nothing on the boundedness of the deviation. We did not search journals behind paywalls or unindexed forums.
+Our first search (23 December 2026) read the OEIS entries A128280, A055265, A282695, A282696, A282697, A282700 and A117922, Hasler's OEIS wiki page \cite{hasler}, and the Left to Solve page of A128280 \cite{lts}, and searched the web in English and French. The statement in A055265 that ``no proof is known for either conjecture'' concerns two conjectures about A051237, not A055265. The complete prefixes appear only in a comment of A128280. It missed the preprint of Koch \cite{koch}, found on Zenodo the same day after a first version of this note had been archived; that preprint settles the bijectivity of $b$ and of $a$, and Erd\H{o}s Problem 473 \cite{bloom} records the question. We then searched Zenodo, GitHub and the Erd\H{o}s problems site again, and read Koch's preprint: it contains nothing on the boundedness of the deviation, and neither do the other sources above. We did not search journals behind paywalls or unindexed forums.
 
 \section*{Contributions and use of AI}
-Valentin Strach chose the problems, directed the work and decided what to check and publish. Claude (Anthropic, model Claude Opus 5.5, December 2026) found the proof of Theorem~\ref{perm}, wrote all Lean code of this note, ran the computations and wrote the text. Codex (OpenAI; model version not recorded) gave the arguments of Theorems~\ref{unb} and~\ref{dens} and of Proposition~\ref{gaps}; Claude checked them on paper and in Lean. The proof that A128280 is a permutation is due to Takagi-Keen with Codex \cite{lts}. The Lean statements depend only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+Valentin Strach chose the problems, directed the work and decided what to check and publish. Claude (Anthropic, model Claude Opus 5.5, December 2026) wrote the proof of Theorem~\ref{perm} without knowing that it was in \cite{koch}, wrote all Lean code of this note, ran the computations and wrote the text. Codex (OpenAI, model GPT-6.3 Astra) gave the arguments of Theorems~\ref{unb} and~\ref{dens} and of Proposition~\ref{gaps}; Claude checked them on paper and in Lean. The bijectivity of A055265 and A128280 is due to Koch \cite{koch} and van Doorn \cite{vandoorn}; the Lean proof for A128280 that we use is due to Takagi-Keen with Codex \cite{lts}. The Lean statements depend only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
 
 \section*{Code and data availability}
 Lean files, programs and outputs are at\\
 \url{https://github.com/ValentinStrach/prime-sum-sequences}\\
 (Zenodo DOI: to be added). Code: Apache License 2.0; the two files copied from Left to Solve keep their Apache-2.0 notice. Text: CC BY 4.0.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{bloom} T.~F.~Bloom, Erd\H{o}s Problem \#473, \url{https://www.erdosproblems.com/473}.
 \bibitem{cramer} H.~Cram\'er, On the order of magnitude of the difference between consecutive prime numbers, \emph{Acta Arith.} \textbf{2} (1936), 23--46. doi:10.4064/aa-2-1-23-46.
+\bibitem{erdosgraham} P.~Erd\H{o}s, R.~L.~Graham, \emph{Old and new problems and results in combinatorial number theory}, Monographies de L'Enseignement Math\'ematique 28, Geneva, 1980, p.~94.
 \bibitem{fgkmt} K.~Ford, B.~Green, S.~Konyagin, J.~Maynard, T.~Tao, Long gaps between primes, \emph{J. Amer. Math. Soc.} \textbf{31} (2018), no.~1, 65--105. doi:10.1090/jams/876.
 \bibitem{hasler} M.~F.~Hasler, Prime sums from neighboring terms, OEIS wiki, \url{https://oeis.org/wiki/User:M._F._Hasler/Prime_sums_from_neighboring_terms}.
+\bibitem{koch} B.~L.~Koch, Watts's greedy prime-sum sequence is a permutation, preprint, Zenodo, version 1.0 of 8 December 2026, version 1.2 of 9 December 2026, doi:10.5281/zenodo.25009749.
 \bibitem{lts} Left to Solve, problem \emph{oeis-a128280}, accepted Lean proof by Takagi-Keen with Codex (pull request 278228, commit \texttt{2012f4ce}), \url{https://lefttosolve.com/p/oeis-a128280}; files in \url{https://github.com/lefttosolve2/open-math-agents}.
 \bibitem{lean4} L.~de Moura, S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction, CADE 28}, LNCS 12699, Springer, 2021, 625--635. doi:10.1007/978-3-030-79876-5\_37.
 \bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proc. CPP 2020}, ACM, 367--381. doi:10.1145/3372885.3373824.
+\bibitem{vandoorn} W.~van Doorn, The greedy prime-sum sequence permutes the positive integers, GitHub, 2026, as cited in \cite{koch}.
 \bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org}: A055265 (D.~Kamenetsky's question, 2009), A117922, A128280, A282695--A282697 (N.~J.~A.~Sloane, R.~Sigrist, 2017), A282700.
 \end{thebibliography}
 \end{document}

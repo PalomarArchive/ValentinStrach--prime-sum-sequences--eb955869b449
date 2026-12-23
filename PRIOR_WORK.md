@@ -1,10 +1,13 @@
 # Prior work: what was searched (23 December 2026)
 
+- **B. L. Koch, "Watts's greedy prime-sum sequence is a permutation"**, Zenodo preprint, version 1.0 of 8 December 2026, version 1.2 of 9 December 2026, [doi:10.5281/zenodo.25009749](https://doi.org/10.5281/zenodo.25009749). Proves that A055265 is a permutation (Watts's question, Erdős Problem 473), with the bound "the first T terms contain every positive integer up to cT/(log T · log log log T)"; Corollary 1 deduces that A128280 is a permutation through a(n) = f(b(n)) (our Theorem 1); Lean 4.35 supplement for both sequences. Cites a proof by W. van Doorn (GitHub, 2026). Nothing on the boundedness of the deviation. **Our first search missed this preprint**: we found it on Zenodo on 23 December 2026, after version 1.0.0 of this repository had been released.
+- **Erdős Problem 473** (erdosproblems.com/473): Segal's existence question (answered by Odlyzko) and Watts's question on the greedy sequence; comments by W. van Doorn (197 is never a sum).
+
 - **OEIS A128280** (Z. Seidov, 2007; comments and formula a(n) = A055265(n) with 1↔2, 3↔4, … swapped, M. F. Hasler, 2013 and 2020). The comment listing the complete prefixes (2, 4, 8, 10, 18, …) is the only place we found them.
 - **OEIS A055265** (question of D. Kamenetsky, 27 May 2009: does every positive integer appear?). The sentence "no proof is known for either conjecture" in this entry concerns two conjectures about A051237 (R. Wilson v, 2011), not A055265.
 - **OEIS A282695** (N. J. A. Sloane, 2017), deviation A055265(n) − n: "There is no proof at present for the conjecture that A055265 is a permutation", and the deviations are "remarkably small". **A282696** and **A282697** (records of the deviation and their positions, N. J. A. Sloane, R. Sigrist) extend beyond n = 10^8; our records agree within one index. Nothing in these entries on whether the deviation is bounded.
 - **A282700** (primes never a sum of two consecutive terms), **A117922**, M. F. Hasler's OEIS wiki page "Prime sums from neighboring terms": no proof of surjectivity, nothing on the deviation.
 - **Left to Solve**, problem oeis-a128280: the accepted Lean proof (Takagi-Keen, Codex, PR 278228), whose header credits TunaTuskW, RoaringRagnar, the PrimeGaps library of OpenAI and Kitamura et al.
-- Web search (English and French) on "A055265 permutation proof", "prime sum permutation deviation unbounded", "greedy prime sum sequence": nothing relevant beyond the above.
+- Web search (English and French) on "A055265 permutation proof", "prime sum permutation deviation unbounded", "greedy prime sum sequence" (first search), then Zenodo, GitHub and erdosproblems.com (second search, after finding Koch's preprint).
 
-Not searched: journals behind paywalls, non-indexed forums, private correspondence. We do not claim priority.
+Not searched: journals behind paywalls, non-indexed forums, private correspondence. We do not claim priority. Theorem 1 is not ours.

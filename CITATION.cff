@@ -1,18 +1,19 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Greedy prime-sum sequences: A055265 is a permutation, and the deviation from the index is unbounded"
+title: "Greedy prime-sum sequences: the deviation from the index is unbounded"
 type: software
 authors:
   - family-names: Strach
     given-names: Valentin
     affiliation: Progresser en maths
 date-released: 2026-12-23
-version: 1.0.0
+version: 1.0.1
 license: Apache-2.0
 repository-code: "https://github.com/ValentinStrach/prime-sum-sequences"
 url: "https://progresser-en-maths.com/suite-sommes-premieres/"
 abstract: >-
-  Lean 4 proofs that OEIS A055265 is a permutation of the positive integers (from the Left to Solve
-  proof for A128280), and that in every sequence with prime consecutive sums the deviation |u(n) - n|
-  is unbounded, with lower density at least 1/2 above any fixed bound. Computations up to 10^8.
-  Produced with Claude (Anthropic) and Codex (OpenAI) under the author's direction.
+  Lean 4 proofs that in every sequence with prime consecutive sums the deviation |u(n) - n| is
+  unbounded, with lower density at least 1/2 above any fixed bound, and a Lean re-derivation of the
+  known correspondence between OEIS A128280 and A055265 (the bijectivity of both is due to B. L. Koch,
+  doi:10.5281/zenodo.25009749). Computations up to 10^8. Produced with Claude (Anthropic) and Codex
+  (OpenAI, GPT-6.3 Astra) under the author's direction.
